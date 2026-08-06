@@ -1,0 +1,13 @@
+<form method="POST">
+    {% csrf_token %}
+
+    <p>Are you sure you want to delete "{{ object }}"?</p>
+
+    <button type="submit" class="btn btn-danger">
+        Confirm Delete
+    </button>
+
+    <a href="javascript:history.back()">
+        <i class="bi bi-backspace"></i>
+    </a>
+</form>

@@ -1,0 +1,45 @@
+{% extends "base.html " %}
+
+ {% block content %}
+ <h1>List Page</h1>
+   <form method="get" action="">
+        <input type="text" name="q" placeholder="Search articles..." value="{{ request.GET.q }}">
+        <button type="submit">Search</button>
+    </form>
+
+   {% for lesson in lessons %}
+
+  <div class="card" style="width: 18rem; ">
+  <img src="{{ lesson.image.url }}" class="card-img-top">
+  <div class="card-body">
+    <h5 class="card-title">{{ lesson.title |truncatewords:5 }}</h5>
+    <p class="card-text">{{ lesson.description |truncatewords:10 }}</p>
+     <a class="btn btn-success" href="{% url 'lesson_update' lesson.pk %}" class="btn btn-warning"><i class="bi bi-pencil-square"></i></a>
+     <a class="btn btn-danger" href="{% url 'lesson_delete' lesson.pk %}" ><i class="bi bi-trash3"></i></a>
+      <a class="btn btn-success" href="{% url 'lesson_detail' lesson.pk %}"><i class="bi bi-eye"></i></a>
+  </div>
+</div>
+
+
+{% endfor %}
+
+    <div class="pagination">
+    <span class="step-links">
+        {% if page_obj.has_previous %}
+
+            <a href="?page={{ page_obj.previous_page_number }}">revious</a>
+        {% endif %}
+
+        <span class="current">
+            Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}.
+        </span>
+
+        {% if page_obj.has_next %}
+            <a href="?page={{ page_obj.next_page_number }}">Next</a>
+
+        {% endif %}
+
+    </span>
+</div>
+</div>
+{% endblock %}

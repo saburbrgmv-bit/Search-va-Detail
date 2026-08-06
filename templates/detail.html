@@ -1,0 +1,26 @@
+{% extends "base.html " %}
+
+ {% block content %}
+ <h1>List Page</h1>
+
+
+
+   <div class="container">
+  <div class="card" style="width: 18rem;">
+      <img src="{{ lessons.image.url }}" class="card-img-top"></a>
+
+  <div class="card-body">
+    <h5 class="card-title">Title: {{ lessons.title |truncatewords:5 }}</h5>
+    <h5 class="card-title">Teacher: {{ lessons.teacher }}</h5>
+    <p class="card-text">description: {{ lessons.description |truncatewords:10 }}</p>
+     <a class="btn btn-success" href="{% url 'lesson_update' lessons.pk %}" class="btn btn-primary"><i class="bi bi-pencil-square"></i></a>
+     <a class="btn btn-denger" href="{% url 'lesson_delete' lessons.pk %}" class="btn btn-primary"></a>
+  </div>
+
+
+  </div>
+</div>
+
+
+</div>
+  {% endblock %}
